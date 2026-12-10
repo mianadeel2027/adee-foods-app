@@ -18,8 +18,8 @@ if kts.exists():
     block = '''
     signingConfigs {
         create("release") {
-            val props = java.util.Properties()
-            props.load(java.io.FileInputStream(rootProject.file("key.properties")))
+            val props = Properties()
+            props.load(FileInputStream(rootProject.file("key.properties")))
             keyAlias = props.getProperty("keyAlias")
             keyPassword = props.getProperty("keyPassword")
             storeFile = file(props.getProperty("storeFile"))
@@ -27,6 +27,7 @@ if kts.exists():
         }
     }
 '''
+    g = "import java.io.FileInputStream\nimport java.util.Properties\n" + g
     g = g.replace("android {", "android {" + block, 1)
     g = g.replace('signingConfigs.getByName("debug")', 'signingConfigs.getByName("release")')
     kts.write_text(g)
