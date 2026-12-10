@@ -48,7 +48,9 @@ jobs:
         run: flutter analyze --no-fatal-infos --no-fatal-warnings
 
       - name: Build release APK
-        run: flutter build apk --release
+        run: |
+          for i in 1 2 3; do flutter build apk --release && exit 0; echo "Build attempt $i failed, retrying..."; sleep 45; done
+          exit 1
 
       - name: Rename APK
         run: cp build/app/outputs/flutter-apk/app-release.apk AdeeFoods.apk
