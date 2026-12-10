@@ -51,3 +51,14 @@ elif groovy.exists():
 else:
     sys.exit("No Android gradle file found")
 print("Android project patched")
+
+# Android lint "vital" crashes inside some plugins on new JDKs; it is not needed to produce the APK.
+for name, snippet in (
+    ("build.gradle.kts", '\nsubprojects {\n    tasks.configureEach {\n        if (name.startsWith("lintVital") || name.startsWith("lintAnalyze")) {\n            enabled = false\n        }\n    }\n}\n'),
+    ("build.gradle", "\nsubprojects {\n    tasks.configureEach { task ->\n        if (task.name.startsWith('lintVital') || task.name.startsWith('lintAnalyze')) {\n            task.enabled = false\n        }\n    }\n}\n"),
+):
+    f = root / name
+    if f.exists():
+        f.write_text(f.read_text() + snippet)
+        print("lint disabled in", name)
+        break
