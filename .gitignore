@@ -1,0 +1,12 @@
+/android/
+/build/
+/.dart_tool/
+/.flutter-plugins*
+/.packages
+.pub-cache/
+*.iml
+.idea/
+.DS_Store
+.metadata
+pubspec.lock
+*.jks
