@@ -311,14 +311,15 @@ class _ProductScreenState extends State<ProductScreen> {
           children: [
             Expanded(
               child: PrimaryButton(
-                label: inStock ? 'Add to Cart · ${rs(price)}' : 'Out of stock',
+                label: inStock ? 'Add · ${rs(price)}' : 'Out of stock',
                 icon: Icons.shopping_cart_outlined,
                 busy: _adding,
                 onPressed: inStock ? () => _add() : null,
               ),
             ),
             const SizedBox(width: 10),
-            SizedBox(
+            Expanded(
+              child: SizedBox(
               height: 50,
               child: OutlinedButton(
                 onPressed: inStock && !_adding ? () => _add(buyNow: true) : null,
@@ -327,8 +328,9 @@ class _ProductScreenState extends State<ProductScreen> {
                   side: const BorderSide(color: Brand.brown),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                 ),
-                child: const Text('Buy now', style: TextStyle(fontWeight: FontWeight.w800)),
+                child: const FittedBox(fit: BoxFit.scaleDown, child: Text('Buy now', maxLines: 1, style: TextStyle(fontWeight: FontWeight.w800))),
               ),
+            ),
             ),
           ],
         ),

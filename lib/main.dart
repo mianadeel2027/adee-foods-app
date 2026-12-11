@@ -32,6 +32,12 @@ class AdeeFoodsApp extends StatelessWidget {
         title: 'Adee Foods',
         debugShowCheckedModeBanner: false,
         theme: buildTheme(),
+        builder: (context, child) {
+          // Keep layouts intact when the phone uses a very large system font.
+          final mq = MediaQuery.of(context);
+          final scale = mq.textScaler.clamp(minScaleFactor: 0.9, maxScaleFactor: 1.1);
+          return MediaQuery(data: mq.copyWith(textScaler: scale), child: child ?? const SizedBox.shrink());
+        },
         home: const RootShell(),
       ),
     );
