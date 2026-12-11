@@ -204,10 +204,12 @@ class _ProductScreenState extends State<ProductScreen> {
               const SizedBox(height: 4),
               Text(v?.label ?? p.unit, style: const TextStyle(color: Brand.muted, fontSize: 14)),
               const SizedBox(height: 10),
-              Row(
+              Wrap(
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: 10,
+                runSpacing: 6,
                 children: [
                   PriceBlock(price: price, comparePrice: compare, size: 22),
-                  const SizedBox(width: 10),
                   if (compare != null && compare > price)
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),

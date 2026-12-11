@@ -177,7 +177,7 @@ class _HomeScreenState extends State<HomeScreen> {
             children: [
               Icon(Icons.search, color: Brand.muted),
               SizedBox(width: 10),
-              Text('Apni pasand ki cheez dhoondein...', style: TextStyle(color: Brand.muted)),
+              Expanded(child: Text('Apni pasand ki cheez dhoondein...', maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: Brand.muted))),
             ],
           ),
         ),

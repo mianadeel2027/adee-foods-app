@@ -183,8 +183,7 @@ class _CartScreenState extends State<CartScreen> {
                 const SizedBox(height: 8),
                 Row(
                   children: [
-                    Text(rs(item.lineTotal), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
-                    const Spacer(),
+                    Expanded(child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: Text(rs(item.lineTotal), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15)))),
                     _qtyButton(Icons.remove, busy ? null : () => _setQty(item, item.quantity - 1)),
                     SizedBox(width: 34, child: Text('${item.quantity}', textAlign: TextAlign.center, style: const TextStyle(fontWeight: FontWeight.w800))),
                     _qtyButton(Icons.add, busy || item.quantity >= item.maxQuantity ? null : () => _setQty(item, item.quantity + 1)),

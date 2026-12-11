@@ -228,7 +228,7 @@ class _ShopScreenState extends State<ShopScreen> {
               children: [
                 Text(_loading ? 'Loading...' : '$_total products', style: const TextStyle(color: Brand.muted, fontSize: 13)),
                 const Spacer(),
-                Text(kSorts.firstWhere((s) => s[0] == _sort)[1], style: const TextStyle(color: Brand.muted, fontSize: 13)),
+                Flexible(child: Text(kSorts.firstWhere((s) => s[0] == _sort)[1], maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Brand.muted, fontSize: 13))),
               ],
             ),
           ),

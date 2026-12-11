@@ -133,7 +133,7 @@ class ProductCard extends StatelessWidget {
                           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(9)),
                           textStyle: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700),
                         ),
-                        child: Text(product.hasVariants ? 'Select size' : 'Add to Cart'),
+                        child: FittedBox(fit: BoxFit.scaleDown, child: Text(product.hasVariants ? 'Select size' : 'Add to Cart', maxLines: 1)),
                       ),
                     ),
                   ],
@@ -179,7 +179,7 @@ class ProductGrid extends StatelessWidget {
             crossAxisCount: columns,
             mainAxisSpacing: 12,
             crossAxisSpacing: 12,
-            mainAxisExtent: cardWidth / 1.08 + 134,
+            mainAxisExtent: cardWidth / 1.08 + 146,
           ),
           itemBuilder: (context, i) => ProductCard(product: products[i]),
         );
